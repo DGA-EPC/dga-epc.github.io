@@ -249,7 +249,7 @@ function baseLines(id, D, full){
     if (!full && !xferDone(src)) return;
     const s = soldeInfo(src, D); if (!s.side) return;
     let label = NAMES[src];
-    if (id==='prive') label = s.side==='d' ? 'Bénéfice' : 'Perte';
+    if (id==='prive') label = s.side==='d' ? 'Bénéfice net' : 'Perte nette';
     if (id==='capital') label = s.side==='d' ? 'Augmentation de fortune' : 'Diminution de fortune';
     ln(opp(s.side), label, s.amt, 'x:'+src);
   };
@@ -281,7 +281,7 @@ function soldeInfo(id, D){
 }
 function soldeLabel(id, s){
   if (CH.some(x=>x[0]===id) || PR.some(x=>x[0]===id)) return 'V/R';
-  if (id==='cr') return s.side==='d' ? 'Bénéfice' : 'Perte';
+  if (id==='cr') return s.side==='d' ? 'Bénéfice net' : 'Perte nette';
   if (id==='prive') return 'VF';
   return 'SPB';
 }
